@@ -35,7 +35,7 @@ Open [localhost:8000](http://localhost:8000). Stop the server with Ctrl+C. If po
 public/             Website pages, styles, icon, and hosting headers
   index.html        Portfolio content
   styles.css        Responsive styling
-  img/              Icons, photo and contribution calendar (refreshed daily)
+  img/              Icons, photo, background and contribution calendar (refreshed daily)
   404.html          Missing-page screen
 scripts/            Daily refresh of the GitHub calendar and figures
 tests/              Link, content, and metadata checks

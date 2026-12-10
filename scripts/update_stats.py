@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
-COLOURS = {"NONE": "#1d2328", "FIRST_QUARTILE": "#0f4c36", "SECOND_QUARTILE": "#0d7a51",
+COLOURS = {"NONE": "#262d34", "FIRST_QUARTILE": "#0f4c36", "SECOND_QUARTILE": "#0d7a51",
            "THIRD_QUARTILE": "#0ea468", "FOURTH_QUARTILE": "#0ecb81"}
 QUERY = """{ user(login: "solitarybear") {
   repositories(privacy: PUBLIC, ownerAffiliations: OWNER) { totalCount }
@@ -22,6 +22,26 @@ def longest_streak(days):
     return best
 
 
+def calendar_svg(weeks):
+    """GitHub-style calendar: month and weekday labels, one square a day carrying its tooltip text."""
+    parts = [f'<text x="0" y="{20 + row * 15 + 10}">{name}</text>' for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
+    starts = [date.fromisoformat(week["contributionDays"][0]["date"]) for week in weeks]
+    months = [(x, day) for x, day in enumerate(starts) if x == 0 or day.month != starts[x - 1].month]
+    if len(months) > 1 and months[1][0] - months[0][0] < 3:
+        months = months[1:]  # too narrow a first month would collide with the next label
+    parts += [f'<text x="{34 + x * 15}" y="11">{day:%b}</text>' for x, day in months if x == 0 or x < len(weeks) - 2]
+    for x, week in enumerate(weeks):
+        for day in week["contributionDays"]:
+            when, count = date.fromisoformat(day["date"]), day["contributionCount"]
+            tip = f'{count or "No"} contribution{"" if count == 1 else "s"} on {when:%b} {when.day}, {when.year}'
+            parts.append(f'<rect x="{34 + x * 15}" y="{20 + day["weekday"] * 15}" width="12" height="12" rx="2" '
+                         f'fill="{COLOURS[day["contributionLevel"]]}" data-tip="{tip}"/>')
+    width = 34 + len(weeks) * 15 - 3
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 122" fill="#b0b5bb" '
+           f'font-family="IBM Plex Mono, monospace" font-size="11">{"".join(parts)}</svg>\n')
+    return svg, width
+
+
 def render(html, user):
     """Return the updated page and calendar SVG."""
     calendar = user["contributionsCollection"]["contributionCalendar"]
@@ -30,13 +50,7 @@ def render(html, user):
     total = calendar["totalContributions"]
     last = date.fromisoformat(days[-1]["date"])
     today = f"{last.day} {last:%B %Y}"
-    width = len(weeks) * 14 - 3
-
-    cells = "".join(
-        f'<rect x="{x * 14}" y="{day["weekday"] * 14}" width="11" height="11" rx="2" '
-        f'fill="{COLOURS[day["contributionLevel"]]}"/>'
-        for x, week in enumerate(weeks) for day in week["contributionDays"])
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 95">{cells}</svg>\n'
+    svg, width = calendar_svg(weeks)
 
     for pattern, value in (
         (r"(<dt>Contributions \(last year\)</dt><dd>)[^<]*", total),
@@ -44,8 +58,9 @@ def render(html, user):
         (r"(<dt>Public repositories</dt><dd>)[^<]*", user["repositories"]["totalCount"]),
         (r'(<p class="note">As of )[^<]*', f"{today}."),
         (r'(<img src="img/contributions\.svg)[^>]*',
-         f'?v={last}" width="{width}" height="95" alt="GitHub contribution calendar '
+         f'?v={last}" width="{width}" height="122" alt="GitHub contribution calendar '
          f'for the year to {today}: {total} contributions"'),
+        (r'(<span class="total"><span class="icon github"></span>)[^<]*', f"{total} contributions in the last year"),
     ):
         html, count = re.subn(pattern, lambda match: match[1] + str(value), html)
         if count != 1:

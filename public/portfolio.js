@@ -67,3 +67,29 @@ draft.addEventListener('submit', event => {
 const sideResume = document.querySelector('.side-actions a[href="resume.html"]');
 new IntersectionObserver(([entry]) => sideResume.classList.toggle('solid', !entry.isIntersecting))
   .observe(document.querySelector('.hero .actions a'));
+
+// Swap the calendar image for the same SVG inline, so each day can show its count. Without this the image stays.
+const graph = document.querySelector('.graph');
+const picture = graph.querySelector('img');
+const tip = graph.querySelector('.tip');
+fetch(picture.getAttribute('src'))
+  .then(reply => reply.ok ? reply.text() : Promise.reject(new Error(reply.statusText)))
+  .then(text => {
+    const svg = document.importNode(new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, true);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', picture.alt);
+    picture.replaceWith(svg);
+    svg.parentElement.scrollLeft = svg.parentElement.scrollWidth; // narrow screens start at the latest weeks
+    svg.addEventListener('pointerover', event => {
+      tip.hidden = !event.target.dataset.tip;
+      if (tip.hidden) return;
+      tip.textContent = event.target.dataset.tip;
+      const day = event.target.getBoundingClientRect(), card = graph.getBoundingClientRect();
+      const half = tip.offsetWidth / 2;
+      tip.style.left = Math.min(card.width - half - 4, Math.max(half + 4, day.x + day.width / 2 - card.x)) + 'px';
+      tip.style.top = day.y - card.y - 8 + 'px';
+    });
+    svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+    svg.parentElement.addEventListener('scroll', () => { tip.hidden = true; });
+  })
+  .catch(error => console.warn('contribution calendar stays a plain image:', error));

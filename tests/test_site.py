@@ -75,9 +75,12 @@ class SiteChecks(unittest.TestCase):
             "totalContributions": 3, "weeks": [{"contributionDays": days}]}}}
         html, svg = render((PUBLIC / "index.html").read_text(), user)
         for expected in ("<dd>3</dd>", "<dd>2 days</dd>", "<dd>7</dd>", "As of 6 January 2027.",
-                         'contributions.svg?v=2027-01-06" width="11"'):
+                         'contributions.svg?v=2027-01-06" width="46"', "3 contributions in the last year"):
             self.assertIn(expected, html)
-        self.assertEqual(len(ET.fromstring(svg)), 4)
+        tips = [rect.get("data-tip") for rect in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}rect")]
+        self.assertEqual(len(tips), 4)
+        self.assertEqual(tips[0], "1 contribution on Jan 3, 2027")
+        self.assertEqual(tips[2], "No contributions on Jan 5, 2027")
 
     def test_search_metadata(self):
         sitemap = ET.parse(PUBLIC / "sitemap.xml")
