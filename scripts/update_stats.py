@@ -1,4 +1,5 @@
 """Refresh the contribution calendar and GitHub figures on the site. Needs the gh CLI."""
+import hashlib
 import json
 import re
 import subprocess
@@ -51,6 +52,7 @@ def render(html, user):
     last = date.fromisoformat(days[-1]["date"])
     today = f"{last.day} {last:%B %Y}"
     svg, width = calendar_svg(weeks)
+    version = hashlib.sha256(svg.encode()).hexdigest()[:8]  # browsers keep files for hours: new picture, new address
 
     for pattern, value in (
         (r"(<dt>Contributions \(last year\)</dt><dd>)[^<]*", total),
@@ -58,7 +60,7 @@ def render(html, user):
         (r"(<dt>Public repositories</dt><dd>)[^<]*", user["repositories"]["totalCount"]),
         (r'(<p class="note">As of )[^<]*', f"{today}."),
         (r'(<img src="img/contributions\.svg)[^>]*',
-         f'?v={last}" width="{width}" height="122" alt="GitHub contribution calendar '
+         f'?v={version}" width="{width}" height="122" alt="GitHub contribution calendar '
          f'for the year to {today}: {total} contributions"'),
         (r'(<span class="total"><span class="icon github"></span>)[^<]*', f"{total} contributions in the last year"),
     ):
