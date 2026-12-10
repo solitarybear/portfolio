@@ -1,4 +1,5 @@
 """Dependency-free checks for missing files, broken anchors and public content."""
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -6,6 +7,8 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
+sys.path.insert(0, str(PUBLIC.parent / "scripts"))
+from update_stats import render
 
 
 class Page(HTMLParser):
@@ -52,7 +55,7 @@ class SiteChecks(unittest.TestCase):
         self.assertNotIn(".pdf", text)
         self.assertIn('src="portfolio.js" defer', text)
         self.assertIn('href="https://solitarybear.com/"', text)
-        for repo in ("Task-Aware-Semantic-Grasp-Quality-Prediction", "Daily-Score-Tracker", "PocketLog"):
+        for repo in ("Task-Aware-Semantic-Grasp-Quality-Prediction", "wingman-ai", "Owlert", "Daily-Score-Tracker", "PocketLog"):
             self.assertIn("https://github.com/solitarybear/" + repo, text)
 
     def test_contribution_and_public_email(self):
@@ -63,6 +66,18 @@ class SiteChecks(unittest.TestCase):
         end = text.index("<!--/email_off-->")
         self.assertLess(start, text.index('href="mailto:'))
         self.assertLess(text.index('href="mailto:'), end)
+
+    def test_stats_update_matches_the_page(self):
+        counts = (1, 1, 0, 1)
+        days = [{"date": f"2027-01-0{n + 3}", "weekday": n, "contributionCount": c,
+                 "contributionLevel": "NONE"} for n, c in enumerate(counts)]
+        user = {"repositories": {"totalCount": 7}, "contributionsCollection": {"contributionCalendar": {
+            "totalContributions": 3, "weeks": [{"contributionDays": days}]}}}
+        html, svg = render((PUBLIC / "index.html").read_text(), user)
+        for expected in ("<dd>3</dd>", "<dd>2 days</dd>", "<dd>7</dd>", "As of 6 January 2027.",
+                         'contributions.svg?v=2027-01-06" width="11"'):
+            self.assertIn(expected, html)
+        self.assertEqual(len(ET.fromstring(svg)), 4)
 
     def test_search_metadata(self):
         sitemap = ET.parse(PUBLIC / "sitemap.xml")

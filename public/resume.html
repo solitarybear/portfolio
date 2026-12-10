@@ -1,9 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aman Agarwal · Résumé</title><link rel="stylesheet" href="styles.css?v=20261127c"><script defer src="resume.js"></script></head>
-<body><main class="cv"><div class="cv-tools"><a href="index.html">← Portfolio</a><button id="print" hidden>Print / save PDF</button></div>
-<h1>Aman Agarwal</h1><p>Machine learning · Computer vision · Robotics</p><p>Bhopal, India · <a href="https://github.com/solitarybear">github.com/solitarybear</a></p>
-<h2>Education</h2><h3>IIIT Bhopal</h3><p>B.Tech in Electronics and Communication Engineering · 2023–2027 (expected)</p>
-<h2>Experience</h2><h3>Research Intern · IIT (BHU), Varanasi</h3><p>May–July 2025. Worked on joint-angle prediction and sensor fusion for humanoid robotics.</p>
-<h3>Core Technical Team Member · Spark Robotics Club</h3><p>November 2025–present. Contribute to competition robots and hands-on workshops at IIIT Bhopal.</p>
-<h2>Selected work</h2><h3>Task-aware grasp prediction</h3><p>Exploring how visual features and task descriptions can predict which grasps are suitable for an object.</p>
-<h3>Haystack · Open-source contribution</h3><p>Fixed invalid numeric indices in LLMRanker responses and added regression coverage for synchronous and asynchronous ranking. <a href="https://github.com/deepset-ai/haystack/pull/13576">Pull request #13576 ↗</a></p>
-<h2>Tools</h2><p>Python, C++, SQL, MATLAB, PyTorch, OpenCV, FastAPI, Docker and Git.</p></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aman Agarwal · Résumé</title><link rel="stylesheet" href="styles.css?v=20261210g"><link rel="icon" href="favicon.png?v=20261210" type="image/png"><script defer src="resume.js"></script></head>
+<body class="doc"><main><div class="tools"><a href="index.html">← Portfolio</a><button id="print" class="button" hidden>Print / save PDF</button></div>
+<h1>Aman Agarwal</h1>
+<p><a href="mailto:iiitbhopal23u01070@gmail.com">iiitbhopal23u01070@gmail.com</a> · <a href="https://linkedin.com/in/solitarybear">LinkedIn</a> · <a href="https://github.com/solitarybear">GitHub</a> · <a href="https://www.codechef.com/users/param_ek">CodeChef</a> · <a href="https://solitarybear.com/">solitarybear.com</a></p>
+<h2>Education</h2>
+<h3>Indian Institute of Information Technology, Bhopal</h3>
+<p>B.Tech in Electronics and Communication Engineering · September 2023 – June 2027</p>
+<p>Coursework: Linear Algebra, Probability &amp; Statistics, Artificial Neural Networks, Advanced Machine Learning, DSA</p>
+<h2>Experience</h2>
+<h3>ML Research Intern · Indian Institute of Technology (BHU), Varanasi</h3>
+<p>May – July 2025 · Time-series modeling, reinforcement learning, sensor fusion</p>
+<ul><li>Formulated ANN and ES-RNN models forecasting joint angles in real time from combined IMU and foot-pressure time series, lowering inference latency without degrading forecast quality.</li>
+<li>Developed a low-latency multimodal sensor-fusion system (pressure sensors + IMU) on a hardware-in-the-loop rig.</li>
+<li>Generated annotated training datasets from a contact-dynamics simulation calibrated with real sensor data, and implemented a PPO/SAC reinforcement-learning loop for closed-loop balance control.</li></ul>
+<h2>Open source contributions</h2>
+<h3><a href="https://github.com/deepset-ai/haystack/pull/13576">deepset-ai/Haystack · Merged PR #13576</a></h3>
+<p>November 2026</p>
+<ul><li>Fixed LLMRanker response parsing (truncated fractional indices, mishandled booleans, crashes on overflowing values); added regression tests, docs and a release note.</li></ul>
+<h2>Projects</h2>
+<h3><a href="https://github.com/solitarybear/wingman-ai">Wingman AI</a></h3>
+<p>LangGraph, Gemini, MCP, Hybrid RAG, pgvector, LightGBM, FastAPI</p>
+<ul><li>Co-built an autonomous incident-investigation platform: a 16-node LangGraph agent gathers evidence through 8 MCP tools, pinpoints the failing component and proposes human-approved remediations verified against live telemetry of a simulated 6-service mesh.</li>
+<li>Engineered hybrid RAG (BM25 + bge-small ONNX embeddings in pgvector, merged via RRF) over a 56-document knowledge base; raised metrics-only root-cause accuracy from 82.9% to 95.7% vs. BM25 on 70 incidents (McNemar p = 0.004).</li>
+<li>Replaced Isolation Forest with a per-service Mahalanobis novelty detector and isotonic-calibrated LightGBM, cutting false incidents on healthy runs from 100% to 0% and lifting correct failing-service identification from 27% to 100% on held-out seeds.</li>
+<li>Shipped a FastAPI + PostgreSQL backend and React/TypeScript dashboard with Docker Compose, Nginx and GitHub Actions CI (71 tests); parallel diagnostic prefetch cut decision-to-action MTTR by 47.9%.</li></ul>
+<h3><a href="https://github.com/solitarybear/Task-Aware-Semantic-Grasp-Quality-Prediction">Task-Conditioned Grasp Ranking</a></h3>
+<p>PyTorch, ResNet, FiLM, Sentence-Transformers, Optuna, MLflow</p>
+<ul><li>Designed a multi-task vision network (ResNet + FiLM task conditioning + point-aligned local features) that scores task correctness, stability and physical plausibility of candidate grasp points.</li>
+<li>Conditioned the model on plain-English task sentences via a frozen MiniLM encoder, reaching 95.8% on never-seen paraphrases vs. 77.9% for a bag-of-words baseline; 97.5% accuracy / 0.997 AUROC on layouts excluded from training (synthetic benchmark).</li>
+<li>Created a self-verifying, leak-free synthetic data generator, Optuna tuning with median pruning, AMP training, calibration metrics, MLflow tracking and a 53-test pytest suite in CI.</li></ul>
+<h2>Technical skills</h2>
+<p><strong>Languages:</strong> Python, TypeScript, JavaScript, Kotlin, C++</p>
+<p><strong>ML and AI:</strong> PyTorch, scikit-learn, Optuna, MLflow</p>
+<p><strong>Agents and LLMs:</strong> LangGraph, Gemini, MCP</p>
+<p><strong>Backend and infra:</strong> FastAPI, PostgreSQL, Docker, Nginx, GitHub Actions</p>
+<p><strong>Frontend and mobile:</strong> React, Android</p>
+<h2>Achievements</h2>
+<ul><li>CodeChef 3★: peak rating of 1701 in rated Starters contests.</li>
+<li><a href="https://drive.google.com/drive/folders/1x-wUEKsLTLFza6wjJeh2gshtX6Z8ikKe">Hackathon runner-up (2024)</a>: 2nd of 50 teams with a machine-learning crop-yield forecasting model.</li></ul>
+</main></body></html>

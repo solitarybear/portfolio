@@ -1,0 +1,26 @@
+name: Update GitHub stats
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 06:00 IST, daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_stats.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 -B -m unittest discover -s tests
+      - name: Commit if anything changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update GitHub stats"
+          git push

@@ -62,3 +62,8 @@ draft.addEventListener('submit', event => {
   const body = encodeURIComponent(message.value + '\n\n' + sender.value + '\n' + reply.value);
   location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
 });
+
+// The sidebar's Résumé button turns green once the one in the introduction has scrolled away.
+const sideResume = document.querySelector('.side-actions a[href="resume.html"]');
+new IntersectionObserver(([entry]) => sideResume.classList.toggle('solid', !entry.isIntersecting))
+  .observe(document.querySelector('.hero .actions a'));

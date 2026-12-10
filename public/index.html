@@ -3,96 +3,266 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111315">
-  <title>Aman Agarwal — AI & Machine Learning</title>
-  <meta name="description" content="Aman Agarwal: AI and machine learning, multimodal research, Python applications, and open-source contributions to Haystack. ECE undergraduate at IIIT Bhopal.">
+  <meta name="theme-color" content="#0b0e11">
+  <title>Aman Agarwal | AI and Machine Learning</title>
+  <meta name="description" content="Aman Agarwal: LLM agents, retrieval and deep learning. ECE student at IIIT Bhopal, former ML research intern at IIT (BHU), and a Haystack contributor.">
   <link rel="canonical" href="https://solitarybear.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aman Agarwal — AI & Machine Learning">
-  <meta property="og:description" content="Machine learning research, useful software, and contributions to open source.">
+  <meta property="og:title" content="Aman Agarwal | AI and Machine Learning">
+  <meta property="og:description" content="LLM agents, retrieval, deep learning and open-source fixes.">
   <meta property="og:url" content="https://solitarybear.com/">
-  <link rel="icon" href="favicon.svg?v=20261113" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261127c">
+  <meta property="og:image" content="https://solitarybear.com/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png?v=20261210" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:wght@400;600&family=League+Spartan:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210g">
   <script src="portfolio.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="mast"><div class="mast-inner">
-  <a class="wordmark" href="#home">aman<span>.</span>agarwal</a>
-  <p class="rail-role">Machine learning<br>&amp; robotics</p><button class="menu" hidden aria-expanded="false" aria-controls="sections">Sections</button>
-  <nav id="sections" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#open-source">Open source</a><a href="#education">Education</a><a href="#skills">Toolkit</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="rail-footer" href="https://github.com/solitarybear">@solitarybear ↗</a>
-</div></header>
-<main id="main" class="content">
-  <header class="hero" id="home">
-    <p class="hello">Machine learning / Robotics</p>
-    <h1>Aman <em>Agarwal</em><span>.</span></h1>
-    <p class="hero-summary">I build machine learning tools for computer vision and robotics. I study electronics at IIIT Bhopal and contribute to Haystack.</p>
-    <p class="location">Bhopal, India <time id="clock"></time></p>
-    <div class="actions"><a class="button" href="#work">View projects <span aria-hidden="true">↗</span></a><a class="quiet-link" href="resume.html">Résumé <span aria-hidden="true">↗</span></a></div>
 
-    <div class="hero-social"><a href="https://github.com/solitarybear">GitHub ↗</a><a href="https://linkedin.com/in/solitarybear">LinkedIn ↗</a></div>
-  </header>
-  <section id="experience" aria-labelledby="experience-title">
-    <div class="section-title"><h2 id="experience-title">Experience & community</h2></div>
-    <article class="experience-row"><p class="period">MAY — JUL 2025</p><div><h3>ML Research Intern</h3><p class="organization">IIT (BHU), Varanasi</p><p>Developed ANN and recurrent-network approaches for joint-angle prediction. Worked on sensor fusion for real-time estimation and PPO/SAC reinforcement-learning control, applied to humanoid-robot stability.</p><ul class="tags"><li>Neural networks</li><li>Sensor fusion</li><li>Reinforcement learning</li></ul></div></article>
-    <article class="experience-row"><p class="period">NOV 2025 — PRESENT</p><div><h3>Core Technical Team Member</h3><p class="organization">Spark Robotics Club · IIIT Bhopal</p><p>Contributing to competition robots and hands-on technical workshops, collaborating across design, programming, and deployment.</p></div></article>
-    <details class="more"><summary><span class="closed">Show earlier experience</span><span class="opened">Show less</span></summary>
-<div class="extra-items">
-    <article class="experience-row"><p class="period">2024</p><div><h3>College Internal Hackathon · Runner-up</h3><p>Built a precision-agriculture project combining autonomous drone simulation and machine-learning yield prediction.</p></div></article>
-</div></details>
+<header class="side">
+  <a class="wordmark" href="#home">aman.agarwal</a>
+  <button class="menu" hidden aria-expanded="false" aria-controls="sections">Menu</button>
+  <nav id="sections" aria-label="Main">
+    <a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4"/></svg>Experience</a>
+    <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Projects</a>
+    <a href="#open-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg>Open source</a>
+    <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-2H3zm18 0h-6a3 3 0 0 0-3 3v12a3 3 0 0 1 3-2h6z"/></svg>Education</a>
+    <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8a8 6 0 0 1 16 0"/></svg>About me</a>
+    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm0 1 9 7 9-7"/></svg>Contact me</a>
+  </nav>
+  <div class="side-actions">
+    <a class="button" href="resume.html">Résumé</a>
+    <a class="button" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="home" aria-label="Introduction">
+    <p class="hello">Hi, I'm</p>
+    <h1>Aman Agarwal</h1>
+    <p class="lead">ECE student at IIIT Bhopal working on LLM agents, retrieval and deep learning. Former ML research intern at IIT (BHU), with a fix merged into Haystack.</p>
+    <p class="location">Based in India <time id="clock"></time></p>
+    <div class="actions"><a class="button solid" href="resume.html">Résumé</a><a class="button" href="#projects">View projects</a></div>
+    <ul class="social">
+      <li><a href="https://github.com/solitarybear" aria-label="GitHub"><span class="icon github"></span></a></li>
+      <li><a href="https://linkedin.com/in/solitarybear" aria-label="LinkedIn"><span class="icon linkedin"></span></a></li>
+      <li><a href="https://x.com/imsolitarybear" aria-label="X"><span class="icon x"></span></a></li>
+    </ul>
   </section>
-  <section id="work" aria-labelledby="work-title">
-    <div class="section-title"><h2 id="work-title">Selected projects</h2><a class="section-link" href="https://github.com/solitarybear?tab=repositories">All repositories ↗</a></div>
-    <div class="projects">
-      <article class="project"><p class="eyebrow">MULTIMODAL LEARNING</p><h3><a href="https://github.com/solitarybear/Task-Aware-Semantic-Grasp-Quality-Prediction">Task-aware grasp prediction <span aria-hidden="true">↗</span></a></h3><p>Combining RGB-D input and task descriptions to score grasp quality. Exploring cross-modal transformers, a FiLM-conditioned ResNet baseline, and physics-informed prediction.</p><details class="stack"><summary>Technology stack</summary><ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Transformers</li><li>Computer vision</li></ul></details><a class="project-link" href="https://github.com/solitarybear/Task-Aware-Semantic-Grasp-Quality-Prediction">Explore SemGrasp ↗</a></article>
-      <article class="project"><p class="eyebrow">COMPUTER VISION</p><h3><a href="https://github.com/solitarybear/Driver-Drowsiness-Detection">Driver Drowsiness Detection <span aria-hidden="true">↗</span></a></h3><p>A webcam-based MATLAB project that monitors eye activity with a Haar cascade classifier and triggers an alert after a sustained absence of detected eyes.</p><details class="stack"><summary>Technology stack</summary><ul class="tags" aria-label="Technologies"><li>MATLAB</li><li>Haar cascades</li><li>Image processing</li></ul></details><a class="project-link" href="https://github.com/solitarybear/Driver-Drowsiness-Detection">View repository ↗</a></article>
-    <details class="more"><summary><span class="closed">Show 2 more projects</span><span class="opened">Show less</span></summary>
-<div class="extra-items">
-      <article class="project"><p class="eyebrow">PYTHON / DATA ANALYTICS</p><h3><a href="https://github.com/solitarybear/Daily-Score-Tracker">Daily Score Tracker <span aria-hidden="true">↗</span></a></h3><p>An offline Ubuntu app for tracking daily activities. Flexible scoring, habit trends, and cross-activity correlations, with versioned rules to preserve historical records.</p><details class="stack"><summary>Technology stack</summary><ul class="tags" aria-label="Technologies"><li>Python</li><li>GTK4 / libadwaita</li><li>SQLite</li></ul></details><a class="project-link" href="https://github.com/solitarybear/Daily-Score-Tracker">View repository ↗</a></article>
-      <article class="project"><p class="eyebrow">PYTHON / DESKTOP SOFTWARE</p><h3><a href="https://github.com/solitarybear/PocketLog">PocketLog <span aria-hidden="true">↗</span></a></h3><p>An offline expense-sharing app with equal or custom splits, participant reports, and settlement suggestions. Integer-paise arithmetic keeps money calculations precise.</p><details class="stack"><summary>Technology stack</summary><ul class="tags" aria-label="Technologies"><li>Python</li><li>PySide6 / Qt</li><li>SQLite</li></ul></details><a class="project-link" href="https://github.com/solitarybear/PocketLog">View repository ↗</a></article>
-</div></details>
+
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">My experience</h2>
+    <article class="card">
+      <p class="meta"><span>May 2025 - July 2025</span><span>Internship</span></p>
+      <h3>ML Research Intern</h3>
+      <p class="org">Indian Institute of Technology (BHU), Varanasi</p>
+      <ul class="list">
+        <li><strong>Deep learning:</strong> built ANN and ES-RNN time-series models that forecast joint angles in real time, lowering inference latency without losing forecast quality.</li>
+        <li><strong>Multimodal learning:</strong> fused IMU and foot-pressure signals into model inputs through a low-latency pipeline on a hardware-in-the-loop rig.</li>
+        <li><strong>Reinforcement learning:</strong> implemented a PPO/SAC training loop for closed-loop balance control.</li>
+        <li><strong>Training data:</strong> generated annotated datasets from a contact-dynamics simulation calibrated with real sensor data.</li>
+      </ul>
+      <ul class="tags"><li>Deep learning</li><li>Time-series forecasting</li><li>Multimodal fusion</li><li>Reinforcement learning</li></ul>
+      <div class="links"><a class="button" href="https://drive.google.com/file/d/1eOmh_WSxLpm1VpSYD9ndkUH3nW1IJ93W/view">Certificate</a></div>
+    </article>
+    <article class="card">
+      <p class="meta"><span>November 2025 - November 2026</span><span>Club</span></p>
+      <h3>Core Technical Team Member</h3>
+      <p class="org">Spark Robotics Club, IIIT Bhopal</p>
+      <p>Built competition robots and ran hands-on technical workshops.</p>
+    </article>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <p class="intro">Agents, machine learning and apps I've worked on.</p>
+    <article class="card project">
+      <p class="meta"><span>2026</span><span>Co-built</span></p>
+      <h3>Wingman AI</h3>
+      <p>An incident-investigation agent for microservices. It pinpoints the failing component and proposes fixes that a person approves, then checks them against telemetry from a simulated 6-service mesh.</p>
+      <dl class="figures">
+        <div><dt>False incidents on healthy runs, down from 100%</dt><dd>0%</dd></div>
+        <div><dt>Failing service identified on held-out seeds, up from 27%</dt><dd>100%</dd></div>
+        <div><dt>Root cause from metrics alone, against 82.9% with BM25</dt><dd>95.7%</dd></div>
+      </dl>
+      <ul class="list">
+        <li>A 16-node LangGraph agent on Gemini gathers evidence through 8 MCP tools.</li>
+        <li>Hybrid RAG (BM25 and bge-small embeddings in pgvector, merged with RRF) over 56 documents, tested on 70 incidents (McNemar p = 0.004).</li>
+        <li>A per-service Mahalanobis novelty detector and calibrated LightGBM replaced Isolation Forest.</li>
+        <li>FastAPI, PostgreSQL and a React dashboard, with Docker Compose and CI running 71 tests. Parallel prefetch cut decision-to-action time by 47.9%.</li>
+      </ul>
+      <ul class="tags"><li>LangGraph</li><li>Gemini</li><li>MCP</li><li>pgvector</li><li>LightGBM</li><li>FastAPI</li></ul>
+      <div class="links"><a class="button" href="https://github.com/solitarybear/wingman-ai">Source</a></div>
+    </article>
+    <article class="card project">
+      <p class="meta"><span>2026</span></p>
+      <h3>Task-Conditioned Grasp Ranking</h3>
+      <p>Ranks where to grab an object for a given task: to use a mug take the handle, to hand it over take the body. Each candidate point is scored for task correctness, stability and physical plausibility.</p>
+      <dl class="figures">
+        <div><dt>On task sentences never seen before, against 77.9% for bag-of-words</dt><dd>95.8%</dd></div>
+        <div><dt>Accuracy on layouts excluded from training</dt><dd>97.5%</dd></div>
+        <div><dt>AUROC on the same layouts</dt><dd>0.997</dd></div>
+      </dl>
+      <ul class="list">
+        <li>ResNet with FiLM task conditioning and point-aligned local features.</li>
+        <li>Takes plain-English tasks through a frozen MiniLM encoder.</li>
+        <li>Leak-free synthetic data generator, Optuna tuning, mixed-precision training, calibration metrics, MLflow and 53 tests in CI. All results are on this synthetic benchmark.</li>
+      </ul>
+      <ul class="tags"><li>PyTorch</li><li>ResNet</li><li>FiLM</li><li>Sentence-Transformers</li><li>Optuna</li><li>MLflow</li></ul>
+      <div class="links"><a class="button" href="https://github.com/solitarybear/Task-Aware-Semantic-Grasp-Quality-Prediction">Source</a></div>
+    </article>
+    <article class="card project">
+      <p class="meta"><span>2026</span></p>
+      <h3>Owlert</h3>
+      <p>An Android app that silences night calls and texts the caller an auto-reply. It rings loudly only if they answer with your emergency keyword. No internet permission and no accounts.</p>
+      <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li><li>Call screening</li></ul>
+      <div class="links"><a class="button" href="https://github.com/solitarybear/Owlert/releases">Download</a><a class="button" href="https://github.com/solitarybear/Owlert">Source</a></div>
+    </article>
+    <details class="more">
+      <summary class="button"><span class="closed">Show 2 more projects</span><span class="opened">Show less</span></summary>
+      <div class="grid">
+        <article class="card project">
+          <p class="meta"><span>2026</span></p>
+          <h3>PocketLog</h3>
+          <p>An offline expense-sharing app with equal or custom splits, reports and settlement suggestions. Money is stored as integer paise, so sums stay exact.</p>
+          <ul class="tags"><li>Python</li><li>PySide6</li><li>SQLite</li></ul>
+          <div class="links"><a class="button" href="https://github.com/solitarybear/PocketLog/releases">Download</a><a class="button" href="https://github.com/solitarybear/PocketLog">Source</a></div>
+        </article>
+        <article class="card project">
+          <p class="meta"><span>2026</span></p>
+          <h3>Daily Score Tracker</h3>
+          <p>A Linux desktop app that scores a day's routine out of 100 and charts the trends. Scoring rules are versioned, so old days keep their scores.</p>
+          <ul class="tags"><li>Python</li><li>GTK4</li><li>SQLite</li></ul>
+          <div class="links"><a class="button" href="https://github.com/solitarybear/Daily-Score-Tracker">Source</a></div>
+        </article>
+      </div>
+    </details>
+  </section>
+
+  <section id="open-source" aria-labelledby="oss-title">
+    <h2 id="oss-title">Open source &amp; coding</h2>
+    <article class="card">
+      <p class="meta"><span>November 2026</span><span class="merged">Merged</span></p>
+      <h3>deepset-ai / Haystack, pull request #13576</h3>
+      <p>Fixed how <code>LLMRanker</code> reads model responses: fractional indices were truncated, booleans were mishandled and overflowing values crashed it. Added regression tests, docs and a release note.</p>
+      <ul class="tags"><li>Python</li><li>LLM pipelines</li><li>Testing</li></ul>
+      <div class="links"><a class="button" href="https://github.com/deepset-ai/haystack/pull/13576">View pull request</a></div>
+    </article>
+    <article class="card">
+      <h3>Pull requests in review</h3>
+      <ul class="prs">
+        <li><a href="https://github.com/sbi-dev/sbi/pull/2312">sbi: ignore NaN potential locations</a><span>Open</span></li>
+        <li><a href="https://github.com/ML4SCI/PrediCT/pull/11">PrediCT: fix masking of unmasked scans</a><span>Open</span></li>
+        <li><a href="https://github.com/ML4SCI/PrediCT/pull/10">PrediCT: threshold on probability</a><span>Open</span></li>
+        <li><a href="https://github.com/ML4SCI/PrediCT/pull/9">PrediCT: respect the patch size</a><span>Open</span></li>
+      </ul>
+    </article>
+    <div class="grid two">
+      <article class="card">
+        <h3><a href="https://github.com/solitarybear">GitHub</a></h3>
+        <dl class="stats">
+          <div><dt>Contributions (last year)</dt><dd>174</dd></div>
+          <div><dt>Longest streak</dt><dd>22 days</dd></div>
+          <div><dt>Public repositories</dt><dd>13</dd></div>
+        </dl>
+        <p class="note">As of 10 December 2026.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://www.codechef.com/users/param_ek">CodeChef</a></h3>
+        <dl class="stats">
+          <div><dt>Stars</dt><dd>3★</dd></div>
+          <div><dt>Peak rating</dt><dd>1701</dd></div>
+        </dl>
+        <p class="note">Rated Starters contests.</p>
+      </article>
+    </div>
+    <figure class="card graph">
+      <img src="img/contributions.svg?v=2026-12-10" width="739" height="95" alt="GitHub contribution calendar for the year to 10 December 2026: 174 contributions">
+    </figure>
+  </section>
+
+  <section id="education" aria-labelledby="education-title">
+    <h2 id="education-title">Education &amp; achievements</h2>
+    <div class="grid two">
+      <article class="card">
+        <p class="meta"><span>September 2023 - June 2027</span></p>
+        <h3>Indian Institute of Information Technology, Bhopal</h3>
+        <p>IIIT Bhopal. B.Tech in Electronics and Communication Engineering.</p>
+        <ul class="tags" aria-label="Relevant coursework"><li>Linear algebra</li><li>Probability &amp; statistics</li><li>Artificial neural networks</li><li>Advanced machine learning</li><li>DSA</li></ul>
+      </article>
+      <article class="card">
+        <h3>Achievements</h3>
+        <ul class="list">
+          <li>Hackathon runner-up (2024): 2nd of 50 teams with a machine-learning crop-yield forecasting model. <a href="https://drive.google.com/drive/folders/1x-wUEKsLTLFza6wjJeh2gshtX6Z8ikKe">Certificate</a></li>
+          <li>CodeChef 3-star, with a peak rating of 1701.</li>
+        </ul>
+      </article>
     </div>
   </section>
-  <section id="open-source" aria-labelledby="oss-title">
-    <div class="section-title"><h2 id="oss-title">Open source</h2></div>
-    <p class="section-intro">Contributing to the tools people build with.</p>
-    <article class="contribution">
-      <div class="contribution-top"><a class="repo-name" href="https://github.com/deepset-ai/haystack">deepset-ai / <strong>haystack</strong></a><span class="merged">Merged</span></div>
-      <h3><a href="https://github.com/deepset-ai/haystack/pull/13576">Making LLM ranking responses more reliable <span aria-hidden="true">↗</span></a></h3>
-      <p>Fixed invalid numeric indices in <code>LLMRanker</code> responses. Boolean, fractional, and non-finite values are skipped, preventing incorrect document selection and an unhandled overflow.</p>
-      <p>Added regression coverage for synchronous and asynchronous paths while preserving valid inputs and the existing fallback behavior.</p>
-      <div class="contribution-bottom"><span>Python · Validation · Regression tests</span><a href="https://github.com/deepset-ai/haystack/pull/13576">PR #13576 ↗</a></div>
-      <p class="date-note">Merged November 6, 2026</p>
-    </article>
-    <a class="quiet-link more-contributions" href="https://github.com/pulls?q=is%3Apr+author%3Asolitarybear">View contributions on GitHub ↗</a>
-  </section>
-  <section id="education" aria-labelledby="education-title">
-    <div class="section-title"><h2 id="education-title">Education</h2></div>
-    <article class="experience-row"><p class="period">2023 — 2027</p><div><h3>IIIT Bhopal</h3><p class="organization">B.Tech · Electronics and Communication Engineering</p><p>Expected June 2027</p><ul class="tags"><li>Digital signal processing</li><li>Microprocessors</li><li>VLSI design</li></ul></div></article>
-  </section>
-  <section id="about" aria-labelledby="about-title">
-    <div class="section-title"><h2 id="about-title">About</h2></div>
-    <div class="about-copy"><p>I’m an Electronics and Communication Engineering undergraduate drawn to the practical side of AI: how models learn, how we evaluate them, and how they fit into reliable software.</p><p>My work spans multimodal grasp prediction, neural-network research at IIT (BHU), and offline tools for tracking habits and shared expenses. I also contribute fixes to open-source projects, with a focus on clear behavior and regression tests.</p></div>
 
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <div class="about">
+      <div>
+        <p>Hey there! I am <strong>Aman</strong>, an Electronics and Communication Engineering student at <strong>IIIT Bhopal</strong> focused on LLM agents, machine learning and robotics.</p>
+        <p>I work mostly in Python, building agents, models and the software that ships them. I care about measuring whether they work: held-out data, baselines and significance tests.</p>
+        <p>Right now I'm working on agentic incident response, task-aware robot grasping and open-source contributions to LLM tooling like Haystack.</p>
+        <p>I also solve problems on CodeChef, where I'm rated 3-star, and spent a year building competition robots with the Spark Robotics Club.</p>
+      </div>
+      <img class="portrait" src="img/aman.webp" width="260" height="260" alt="Aman Agarwal" loading="lazy">
+    </div>
+    <article class="card">
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Kotlin, C++</dd></div>
+        <div><dt>ML and AI</dt><dd>PyTorch, scikit-learn, Optuna, MLflow</dd></div>
+        <div><dt>Agents and LLMs</dt><dd>LangGraph, Gemini, MCP</dd></div>
+        <div><dt>Backend and infra</dt><dd>FastAPI, PostgreSQL, Docker, Nginx, GitHub Actions</dd></div>
+        <div><dt>Frontend and mobile</dt><dd>React, Android</dd></div>
+      </dl>
+    </article>
   </section>
-  <section id="skills" aria-labelledby="skills-title">
-    <div class="section-title"><h2 id="skills-title">Skills & tools</h2></div>
-    <dl class="skill-list"><div><dt>Languages</dt><dd>Python, C++, SQL, MATLAB</dd></div><div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, OpenCV</dd></div><div><dt>GenAI & data</dt><dd>RAG, LangChain / LangGraph, ChromaDB / Pinecone, NumPy, Pandas, ETL pipelines</dd></div><div><dt>Software & deployment</dt><dd>FastAPI, Flask, SQLite, Docker, Git, Linux, Azure, Databricks, ONNX</dd></div></dl>
-  </section>
+
   <!-- Keep public contact links readable without Cloudflare decoding JavaScript. -->
   <!--email_off-->
   <section id="contact" aria-labelledby="contact-title">
-    <div class="section-title"><h2 id="contact-title">Get in touch</h2></div>
-    <p class="contact-copy">Have a question about my work, an interesting research problem, or a project in mind? Let’s talk.</p>
-    <a class="email-link" href="mailto:iiitbhopal23u01070@gmail.com">iiitbhopal23u01070@gmail.com <span aria-hidden="true">↗</span></a>
-    <button id="copy" hidden>Copy email</button><p id="copy-status" role="status"></p>
-    <form id="draft" hidden><div class="fields"><label>Your name<input name="sender" autocomplete="name" maxlength="100" required></label><label>Your email<input name="reply" type="email" autocomplete="email" required></label></div>
-    <label>Message<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
-    <div class="draft-actions"><small id="count">0 / 2000</small><button>Open email draft ↗</button></div></form>
-    <div class="contact-links"><a href="https://github.com/solitarybear">GitHub ↗</a><a href="https://linkedin.com/in/solitarybear">LinkedIn ↗</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=iiitbhopal23u01070%40gmail.com">Write in Gmail ↗</a></div>
+    <h2 id="contact-title">Get in touch</h2>
+    <div class="grid two">
+      <div>
+        <h3>Let's chat</h3>
+        <p>Have a question about my work, a research problem or a project in mind? Write to me.</p>
+        <ul class="contacts">
+          <li><a class="email-link" href="mailto:iiitbhopal23u01070@gmail.com">iiitbhopal23u01070@gmail.com</a><button id="copy" hidden>Copy</button></li>
+          <li><a href="https://linkedin.com/in/solitarybear"><span class="icon linkedin"></span>LinkedIn</a></li>
+          <li><a href="https://github.com/solitarybear"><span class="icon github"></span>GitHub</a></li>
+          <li><a href="https://www.codechef.com/users/param_ek">CodeChef</a></li>
+          <li><a href="https://x.com/imsolitarybear"><span class="icon x"></span>X</a></li>
+        </ul>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <form class="card" id="draft" hidden>
+        <label>Your name<input name="sender" placeholder="Elon Musk" autocomplete="name" maxlength="100" required></label>
+        <label>Your email<input name="reply" type="email" placeholder="name@example.com" autocomplete="email" required></label>
+        <label>Message<textarea name="message" placeholder="What are you working on?" rows="5" maxlength="2000" required></textarea></label>
+        <small id="count">0 / 2000</small>
+        <button class="button solid">Open email draft</button>
+      </form>
+    </div>
   </section>
   <!--/email_off-->
-  <footer><span>© 2026 Aman Agarwal</span><a href="#home">Back to top ↑</a></footer>
 </main>
+<footer>
+  <div>
+    <p>Thanks for scrolling all the way down. Have a chocolate 🍫</p>
+    <ul class="social">
+      <li><a href="https://github.com/solitarybear" aria-label="GitHub"><span class="icon github"></span></a></li>
+      <li><a href="https://linkedin.com/in/solitarybear" aria-label="LinkedIn"><span class="icon linkedin"></span></a></li>
+    </ul>
+    <a class="resume" href="resume.html">Résumé <span aria-hidden="true">→</span></a>
+  </div>
+</footer>
 </body>
 </html>
