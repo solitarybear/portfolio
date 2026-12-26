@@ -17,7 +17,7 @@ The design is a dark page with a side navigation and cards.
 - Cloudflare Pages hosting with GitHub integration
 - Python's standard library for local checks
 
-The contact form opens a draft in the visitor’s email app. The direct email link also works without JavaScript. The résumé supports printing and saving as PDF.
+The contact form opens a draft in the visitor’s email app. The direct email link also works without JavaScript. The résumé buttons open the PDF on Google Drive.
 
 ## Run locally
 

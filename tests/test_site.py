@@ -53,7 +53,7 @@ class SiteChecks(unittest.TestCase):
             self.assertIn(expected, text)
         self.assertNotIn("tel:", text)
         self.assertNotIn(".pdf", text)
-        self.assertIn('src="portfolio.js?v=2" defer', text)
+        self.assertIn('src="portfolio.js?v=3" defer', text)
         self.assertIn('href="https://solitarybear.com/"', text)
         for repo in ("Task-Aware-Semantic-Grasp-Quality-Prediction", "wingman-ai", "Owlert", "Daily-Score-Tracker", "PocketLog"):
             self.assertIn("https://github.com/solitarybear/" + repo, text)
